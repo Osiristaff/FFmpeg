@@ -330,9 +330,9 @@ int ff_print_formatted_eval_expr(void *log_ctx, AVBPrint *bp,
         return AVERROR(EINVAL);
     }
 
-    feclearexcept(FE_ALL_EXCEPT);
+    //feclearexcept(FE_ALL_EXCEPT);
     intval = res;
-#if defined(FE_INVALID) && defined(FE_OVERFLOW) && defined(FE_UNDERFLOW)
+#if defined(FE_INVALID) && defined(FE_OVERFLOW) && defined(FE_UNDERFLOW) && 0
     if ((ret = fetestexcept(FE_INVALID|FE_OVERFLOW|FE_UNDERFLOW))) {
         av_log(log_ctx, AV_LOG_ERROR, "Conversion of floating-point result to int failed. Control register: 0x%08x. Conversion result: %d\n", ret, intval);
         return AVERROR(EINVAL);
